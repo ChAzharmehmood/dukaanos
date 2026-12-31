@@ -1,5 +1,5 @@
 """
-DukaanOS Backend — Phase 1
+DukaanOS Backend — Phase 2 (any business + AI agent)
 ==========================
 FastAPI + SQLite (local) / PostgreSQL (production via DATABASE_URL).
 
@@ -52,6 +52,7 @@ class Shop(Base):
     name = Column(String, nullable=False)
     owner_name = Column(String, default="")
     phone = Column(String, default="")
+    business_type = Column(String, default="General Store")
     email = Column(String, unique=True, nullable=False)
     password_hash = Column(String, nullable=False)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
@@ -67,6 +68,9 @@ class Product(Base):
     price = Column(Float, nullable=False)
     stock = Column(Float, default=0)
     low_stock_limit = Column(Float, default=5)
+    category = Column(String, default="General")
+    sku = Column(String, default="")
+    cost_price = Column(Float, default=0)
     shop = relationship("Shop", back_populates="products")
 
 
@@ -88,7 +92,43 @@ class Expense(Base):
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
 
+class Customer(Base):
+    __tablename__ = "customers"
+    id = Column(Integer, primary_key=True)
+    shop_id = Column(Integer, ForeignKey("shops.id"), nullable=False)
+    name = Column(String, nullable=False)
+    phone = Column(String, default="")
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+class Udhaar(Base):
+    __tablename__ = "udhaar"
+    id = Column(Integer, primary_key=True)
+    shop_id = Column(Integer, ForeignKey("shops.id"), nullable=False)
+    customer_id = Column(Integer, ForeignKey("customers.id"), nullable=False)
+    amount = Column(Float, nullable=False)  # positive = customer owes shop, negative = payment received
+    note = Column(String, default="")
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
 Base.metadata.create_all(engine)
+
+# Lightweight migration for existing Phase 1 databases
+from sqlalchemy import inspect, text
+_inspector = inspect(engine)
+with engine.begin() as _conn:
+    for _table, _cols in {
+        "shops": {"business_type": "VARCHAR DEFAULT 'General Store'"},
+        "products": {
+            "category": "VARCHAR DEFAULT 'General'",
+            "sku": "VARCHAR DEFAULT ''",
+            "cost_price": "FLOAT DEFAULT 0",
+        },
+    }.items():
+        _existing = {c["name"] for c in _inspector.get_columns(_table)}
+        for _col, _ddl in _cols.items():
+            if _col not in _existing:
+                _conn.execute(text(f"ALTER TABLE {_table} ADD COLUMN {_col} {_ddl}"))
 
 
 # ---------------- Auth helpers ----------------
@@ -136,6 +176,7 @@ class SignupIn(BaseModel):
     shop_name: str
     owner_name: str = ""
     phone: str = ""
+    business_type: str = "General Store"
     email: str
     password: str = Field(min_length=6)
 
@@ -151,6 +192,9 @@ class ProductIn(BaseModel):
     price: float = Field(gt=0)
     stock: float = 0
     low_stock_limit: float = 5
+    category: str = "General"
+    sku: str = ""
+    cost_price: float = 0
 
 
 class SaleIn(BaseModel):
@@ -158,12 +202,27 @@ class SaleIn(BaseModel):
     amount: float = Field(gt=0)
 
 
+class CustomerIn(BaseModel):
+    name: str
+    phone: str = ""
+
+
+class UdhaarIn(BaseModel):
+    customer_id: int
+    amount: float
+    note: str = ""
+
+
+class AgentIn(BaseModel):
+    message: str
+
+
 class ExpenseIn(BaseModel):
     title: str
     amount: float = Field(gt=0)
 
 
-app = FastAPI(title="DukaanOS API", version="0.1.0")
+app = FastAPI(title="DukaanOS API", version="0.2.0")
 app.add_middleware(
     CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
 )
@@ -178,12 +237,15 @@ def product_out(p: Product) -> dict:
         "stock": p.stock,
         "low_stock_limit": p.low_stock_limit,
         "low_stock": p.stock <= p.low_stock_limit,
+        "category": p.category or "General",
+        "sku": p.sku or "",
+        "cost_price": p.cost_price or 0,
     }
 
 
 @app.get("/")
 def home():
-    return {"service": "DukaanOS API", "version": "0.1.0", "status": "ok"}
+    return {"service": "DukaanOS API", "version": "0.2.0", "status": "ok"}
 
 
 @app.get("/health")
@@ -201,6 +263,7 @@ def signup(data: SignupIn):
         name=data.shop_name,
         owner_name=data.owner_name,
         phone=data.phone,
+        business_type=data.business_type,
         email=data.email.lower(),
         password_hash=hash_password(data.password),
     )
@@ -209,7 +272,7 @@ def signup(data: SignupIn):
     db.refresh(shop)
     token = make_token(shop.id)
     db.close()
-    return {"token": token, "shop": {"id": shop.id, "name": shop.name, "email": shop.email}}
+    return {"token": token, "shop": {"id": shop.id, "name": shop.name, "email": shop.email, "business_type": shop.business_type or "General Store"}}
 
 
 @app.post("/auth/login")
@@ -221,7 +284,7 @@ def login(data: LoginIn):
         raise HTTPException(401, "Email ya password ghalat hai.")
     return {
         "token": make_token(shop.id),
-        "shop": {"id": shop.id, "name": shop.name, "email": shop.email},
+        "shop": {"id": shop.id, "name": shop.name, "email": shop.email, "business_type": shop.business_type or "General Store"},
     }
 
 
@@ -328,4 +391,129 @@ def dashboard(shop: Shop = Depends(current_shop)):
         "total_sales": sum(s.amount for s in sales),
         "total_expenses": sum(e.amount for e in expenses),
         "net": sum(s.amount for s in sales) - sum(e.amount for e in expenses),
+    }
+
+
+# ---------------- Phase 2: Customers & Udhaar ----------------
+@app.get("/customers")
+def list_customers(shop: Shop = Depends(current_shop)):
+    db = SessionLocal()
+    customers = db.query(Customer).filter(Customer.shop_id == shop.id).all()
+    out = []
+    for c in customers:
+        entries = db.query(Udhaar).filter(Udhaar.customer_id == c.id).all()
+        out.append({
+            "id": c.id, "name": c.name, "phone": c.phone,
+            "balance": sum(e.amount for e in entries),
+        })
+    db.close()
+    return out
+
+
+@app.post("/customers")
+def add_customer(data: CustomerIn, shop: Shop = Depends(current_shop)):
+    db = SessionLocal()
+    customer = Customer(shop_id=shop.id, **data.model_dump())
+    db.add(customer)
+    db.commit()
+    db.refresh(customer)
+    out = {"id": customer.id, "name": customer.name, "phone": customer.phone, "balance": 0}
+    db.close()
+    return out
+
+
+@app.post("/udhaar")
+def record_udhaar(data: UdhaarIn, shop: Shop = Depends(current_shop)):
+    db = SessionLocal()
+    customer = db.query(Customer).filter(
+        Customer.id == data.customer_id, Customer.shop_id == shop.id).first()
+    if not customer:
+        db.close()
+        raise HTTPException(404, "Customer nahi mila.")
+    entry = Udhaar(shop_id=shop.id, **data.model_dump())
+    db.add(entry)
+    db.commit()
+    entries = db.query(Udhaar).filter(Udhaar.customer_id == customer.id).all()
+    balance = sum(e.amount for e in entries)
+    db.close()
+    return {"recorded": True, "customer": customer.name, "balance": balance}
+
+
+@app.get("/udhaar/summary")
+def udhaar_summary(shop: Shop = Depends(current_shop)):
+    db = SessionLocal()
+    entries = db.query(Udhaar).filter(Udhaar.shop_id == shop.id).all()
+    db.close()
+    return {"total_outstanding": sum(e.amount for e in entries), "entries": len(entries)}
+
+
+# ---------------- Phase 2: AI Agent (shop-aware) ----------------
+# Rule-based agent over live shop data. Works for ANY business type.
+# Optional: set GROQ_API_KEY in environment for LLM answers later.
+@app.post("/agent/chat")
+def agent_chat(data: AgentIn, shop: Shop = Depends(current_shop)):
+    msg = data.message.lower()
+    db = SessionLocal()
+    products = db.query(Product).filter(Product.shop_id == shop.id).all()
+    sales = db.query(Sale).filter(Sale.shop_id == shop.id).all()
+    expenses = db.query(Expense).filter(Expense.shop_id == shop.id).all()
+    customers = db.query(Customer).filter(Customer.shop_id == shop.id).all()
+    udhaar = db.query(Udhaar).filter(Udhaar.shop_id == shop.id).all()
+    db.close()
+
+    low = [p for p in products if p.stock <= p.low_stock_limit]
+    total_sales = sum(s.amount for s in sales)
+    total_expenses = sum(e.amount for e in expenses)
+    stock_value = sum((p.cost_price or p.price) * p.stock for p in products)
+    outstanding = sum(e.amount for e in udhaar)
+    biz = shop.business_type or "General Store"
+
+    def rs(n):
+        return f"Rs {n:,.0f}"
+
+    if any(w in msg for w in ["reorder", "low", "stock khatam", "mangwana"]):
+        if not low:
+            answer = f"Good news! No product is low on stock at {shop.name} right now. ✅"
+        else:
+            lines = "\n".join(
+                f"• {p.name}: {p.stock:g} {p.unit} left (alert at {p.low_stock_limit:g})"
+                for p in low)
+            answer = f"These items need reordering:\n{lines}"
+    elif any(w in msg for w in ["udhaar", "credit", "baqi", "lena"]):
+        answer = (f"Total udhaar outstanding is {rs(outstanding)} "
+                  f"across {len(customers)} customer(s).")
+    elif any(w in msg for w in ["profit", "munafa", "net"]):
+        answer = (f"Sales {rs(total_sales)}, expenses {rs(total_expenses)}, "
+                  f"net {rs(total_sales - total_expenses)}.")
+    elif any(w in msg for w in ["sale", "bikri", "revenue"]):
+        answer = f"Total recorded sales at {shop.name}: {rs(total_sales)} from {len(sales)} sale(s)."
+    elif any(w in msg for w in ["stock value", "inventory", "maal"]):
+        answer = (f"You have {len(products)} product(s). Stock value is about "
+                  f"{rs(stock_value)}.")
+    elif any(w in msg for w in ["price", "rate", "qeemat", "kitne"]):
+        found = [p for p in products if p.name.lower() in msg]
+        if found:
+            answer = "\n".join(f"{p.name}: {rs(p.price)} per {p.unit}, "
+                               f"{p.stock:g} {p.unit} in stock." for p in found)
+        else:
+            answer = "Tell me the product name and I will check its price and stock."
+    else:
+        answer = (f"Assalam o Alaikum! I am the DukaanOS agent for {shop.name} ({biz}). "
+                  f"You have {len(products)} products, {len(low)} low on stock, "
+                  f"sales {rs(total_sales)}, net {rs(total_sales - total_expenses)}, "
+                  f"udhaar outstanding {rs(outstanding)}. "
+                  "Ask me about reorder, sales, profit, udhaar, stock value, or any product price.")
+
+    return {
+        "answer": answer,
+        "shop": shop.name,
+        "business_type": biz,
+        "insights": {
+            "total_products": len(products),
+            "low_stock_count": len(low),
+            "total_sales": total_sales,
+            "net": total_sales - total_expenses,
+            "stock_value": stock_value,
+            "udhaar_outstanding": outstanding,
+        },
     }

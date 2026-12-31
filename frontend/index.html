@@ -680,6 +680,27 @@
     .prod-card .pc-grid{grid-template-columns:1fr 1fr}
     .msg{max-width:92%}
   }
+  .auth-card select.input{appearance:none;-webkit-appearance:none;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,#00ff9d 50%),linear-gradient(135deg,#00ff9d 50%,transparent 50%);
+    background-position:calc(100% - 21px) 55%,calc(100% - 15px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+  .auth-card select.input option{background:#06231a;color:#eafff5}
+  .cat-pill{display:inline-flex;align-items:center;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:800;
+    background:rgba(80,160,255,.13);border:1px solid rgba(80,160,255,.4);color:#9cc2ff;white-space:nowrap}
+  .sku-tag{font-size:11.5px;color:#7fbfa6;font-weight:700;letter-spacing:.04em}
+  .cust-layout{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+  .cust-row{display:flex;align-items:center;gap:13px;padding:14px 4px;border-bottom:1px solid rgba(0,255,157,.12);flex-wrap:wrap}
+  .cust-row:last-child{border-bottom:0}
+  .cust-row .grow{flex:1;min-width:130px}
+  .cust-row b{display:block;font-size:15px;color:#eafff5;word-break:break-word}
+  .cust-row span{font-size:12.5px;color:#93b8a7}
+  .balance-owe{font-family:"Sora",sans-serif;font-weight:800;color:#ff9a9a;white-space:nowrap}
+  .balance-clear{font-family:"Sora",sans-serif;font-weight:800;color:#34ffb0;white-space:nowrap}
+  .cust-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .typing{display:inline-flex;gap:5px;align-items:center}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#00ff9d;animation:typingBounce 1s ease-in-out infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes typingBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+  @media(max-width:1020px){.cust-layout{grid-template-columns:1fr}}
   @media(max-width:430px){
     .greet-chips{grid-template-columns:1fr 1fr}
     .greet-chips .g-chip:last-child{grid-column:1/-1}
@@ -786,7 +807,27 @@
           <label class="field"><span>Shop name</span>
             <span class="input-wrap">
               <svg class="ic" viewBox="0 0 24 24"><path d="M3 9.5 4.6 4h14.8L21 9.5"/><path d="M3 9.5a2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.6 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M9.5 20v-5h5v5"/></svg>
-              <input class="input" id="suShop" type="text" autocomplete="organization" placeholder="e.g. Al-Noor Dry Fruits House" required>
+              <input class="input" id="suShop" type="text" autocomplete="organization" placeholder="e.g. City General Store" required>
+            </span>
+          </label>
+          <label class="field"><span>Business type</span>
+            <span class="input-wrap">
+              <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M2 13h20"/></svg>
+              <select class="input" id="suBusinessType" style="padding-left:45px" required>
+                <option value="General Store">General Store</option>
+                <option value="Grocery / Kiryana">Grocery / Kiryana</option>
+                <option value="Dry Fruits">Dry Fruits</option>
+                <option value="Pharmacy">Pharmacy</option>
+                <option value="Clothing / Garments">Clothing / Garments</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mobile Shop">Mobile Shop</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Restaurant / Cafe">Restaurant / Cafe</option>
+                <option value="Hardware">Hardware</option>
+                <option value="Cosmetics">Cosmetics</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Other">Other</option>
+              </select>
             </span>
           </label>
           <div class="grid2">
@@ -849,7 +890,7 @@
       <div class="brand-mark" aria-hidden="true">
         <svg class="ic" viewBox="0 0 24 24"><path d="M3 9.5 4.6 4h14.8L21 9.5"/><path d="M3 9.5a2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.6 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M9.5 20v-5h5v5"/></svg>
       </div>
-      <div><div class="brand-name">Dukaan<em>OS</em></div><div class="brand-sub">Shop dashboard</div></div>
+      <div><div class="brand-name">Dukaan<em>OS</em></div><div class="brand-sub">Business dashboard</div></div>
     </div>
     <div class="nav-label">Main</div>
     <button class="nav-item" data-nav="dashboard">
@@ -871,6 +912,11 @@
       <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>
       Accounting
     </button>
+    <button class="nav-item" data-nav="customers">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 14.9c1.9.8 3 2.4 3 5.1"/></svg>
+      Customers &amp; Udhaar
+      <span class="badge hidden" id="navUdhaarBadge">0</span>
+    </button>
     <div class="nav-label">AI Tools</div>
     <button class="nav-item" data-nav="assistant">
       <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>
@@ -884,7 +930,7 @@
     <div class="side-foot">
       <div class="shop-chip">
         <div class="avatar" id="shopAvatar">S</div>
-        <div style="min-width:0"><b id="shopNameSide">My Shop</b><span>Shop owner</span></div>
+        <div style="min-width:0"><b id="shopNameSide">My Business</b><span id="shopTypeSide">Business owner</span></div>
       </div>
       <button class="logout-btn" id="logoutBtn">
         <svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
@@ -901,7 +947,7 @@
       </div>
       <div class="top-search">
         <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input class="input" id="globalSearch" type="search" placeholder="Search products..." aria-label="Search products">
+        <input class="input" id="globalSearch" type="search" placeholder="Search name, category or SKU..." aria-label="Search products">
       </div>
       <span class="conn-pill" id="connPill"><span class="dot"></span><span id="connText">Checking connection…</span></span>
       <button class="icon-btn bell-btn" id="bellBtn" title="Low-stock alerts" aria-label="Low-stock alerts">
@@ -910,7 +956,7 @@
       </button>
       <div class="user-chip">
         <div class="avatar" id="shopAvatarTop">S</div>
-        <div class="uc-text"><b id="shopNameTop">My Shop</b><span>Shop Owner</span></div>
+        <div class="uc-text"><b id="shopNameTop">My Business</b><span id="shopTypeTop">Business Owner</span></div>
       </div>
       <button class="icon-btn" id="refreshBtn" title="Refresh" aria-label="Refresh">
         <svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
@@ -928,7 +974,7 @@
       <div id="dashContent" class="hidden">
         <div class="greet">
           <h2 id="greetTitle">Welcome back</h2>
-          <p class="g-sub"><span class="shop-tag" id="greetShop">My Shop</span><span id="greetDate"></span></p>
+          <p class="g-sub"><span class="shop-tag" id="greetShop">My Business</span><span class="shop-tag hidden" id="greetBusiness"></span><span id="greetDate"></span></p>
           <div class="greet-chips" id="greetChips"></div>
         </div>
         <div class="stats" id="statCards"></div>
@@ -977,6 +1023,11 @@
                   <span><b>Record a sale</b><span>Add today's sales in seconds</span></span>
                   <svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
                 </button>
+                <button class="quick-btn" id="qaUdhaar">
+                  <span class="qic sic violet"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 14.9c1.9.8 3 2.4 3 5.1"/></svg></span>
+                  <span><b>Customers &amp; udhaar</b><span>Track who owes you, and payments received</span></span>
+                  <svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
                 <button class="quick-btn" id="qaExpense">
                   <span class="qic sic amber"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"/><path d="M9 7h6M9 11h6"/></svg></span>
                   <span><b>Add an expense</b><span>Rent, electricity, transport — any expense</span></span>
@@ -1005,7 +1056,7 @@
       <div class="toolbar">
         <div class="search">
           <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-          <input class="input" id="posSearch" type="search" placeholder="Search or scan barcode..." aria-label="Search products for sale">
+          <input class="input" id="posSearch" type="search" placeholder="Search name, category or SKU..." aria-label="Search products for sale">
         </div>
         <div class="seg" id="posFilter">
           <button type="button" data-posfilter="all" class="active">All</button>
@@ -1034,7 +1085,7 @@
       <div class="toolbar">
         <div class="search">
           <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-          <input class="input" id="productSearch" type="search" placeholder="Search products…" aria-label="Search products">
+          <input class="input" id="productSearch" type="search" placeholder="Search name, category or SKU…" aria-label="Search products">
         </div>
         <div class="seg" id="stockFilter">
           <button type="button" data-filter="all" class="active">All</button>
@@ -1067,7 +1118,7 @@
               <p class="sub">What did you sell, and for how much?</p>
             </div>
             <label class="field"><span>Product name</span>
-              <input class="input" id="saleProduct" type="text" list="productNames" placeholder="e.g. Badam" required>
+              <input class="input" id="saleProduct" type="text" list="productNames" placeholder="e.g. Sugar 1kg / T-Shirt / Shampoo" required>
               <datalist id="productNames"></datalist>
             </label>
             <label class="field"><span>Amount (Rs)</span>
@@ -1098,26 +1149,58 @@
         </div>
       </div>
     </div>
+    <!-- Customers & Udhaar -->
+    <div id="view-customers" class="hidden">
+      <div class="stats money-stats" id="udhaarStats"></div>
+      <div class="cust-layout">
+        <form class="card" id="customerForm" novalidate>
+          <div class="card-head">
+            <h3>Add Customer</h3>
+            <p class="sub">Save a customer once, then record their udhaar and payments against their name.</p>
+          </div>
+          <label class="field"><span>Customer name</span>
+            <input class="input" id="custName" type="text" placeholder="e.g. Ahmed Raza" required>
+          </label>
+          <label class="field"><span>Phone</span>
+            <input class="input" id="custPhone" type="tel" placeholder="+92 3xx xxxxxxx">
+          </label>
+          <button class="btn block" id="customerBtn" type="submit">Add Customer</button>
+        </form>
+        <div class="card">
+          <div class="card-head">
+            <h3>Customers</h3><div class="spacer"></div>
+            <span class="sum-chip warn-chip">Total outstanding <b id="udhaarTotalChip">Rs 0</b></span>
+            <p class="sub">Balance shows how much each customer still owes your business.</p>
+          </div>
+          <div class="search" style="margin-bottom:8px">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input class="input" id="customerSearch" type="search" placeholder="Search customers..." aria-label="Search customers">
+          </div>
+          <div id="customerList"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- AI Assistant -->
     <div id="view-assistant" class="hidden">
       <div class="insight-grid" id="insightGrid"></div>
       <div class="card chat-card">
         <div class="card-head">
           <h3>AI Assistant</h3>
-          <p class="sub">Ask about your sales, stock, expenses or profit — answers come from your live shop data.</p>
+          <p class="sub">Your DukaanOS agent answers from your live business data — sales, stock, profit and udhaar.</p>
         </div>
         <div class="chip-row" id="askChips">
-          <button type="button" class="ask-chip">Give me a shop summary</button>
           <button type="button" class="ask-chip">What should I reorder?</button>
-          <button type="button" class="ask-chip">How are my sales?</button>
-          <button type="button" class="ask-chip">What is my profit?</button>
-          <button type="button" class="ask-chip">Which product holds the most stock value?</button>
+          <button type="button" class="ask-chip">How much profit?</button>
+          <button type="button" class="ask-chip">Total udhaar?</button>
+          <button type="button" class="ask-chip">Stock value?</button>
+          <button type="button" class="ask-chip">Give me a business summary</button>
         </div>
         <div class="chat-log" id="chatLog">
-          <div class="msg bot">Hi, I am your DukaanOS assistant. Ask me anything about your business — sales, inventory, expenses or profit — or tap a question above.</div>
+          <div class="msg bot">Hi, I am your DukaanOS agent. Ask me anything about your business — sales, inventory, profit or udhaar — or tap a question above.</div>
         </div>
         <form class="chat-form" id="chatForm">
-          <input class="input" id="chatInput" type="text" placeholder="Ask anything about your business..." aria-label="Ask the assistant" autocomplete="off">
+          <input class="input" id="chatInput" type="text" placeholder="Ask your agent anything about your business..." aria-label="Ask the assistant" autocomplete="off">
           <button class="btn" type="submit">Send</button>
         </form>
       </div>
@@ -1139,9 +1222,15 @@
       <details class="faq"><summary>How do I make a sale?</summary>
         <div class="faq-body">Open <b>Sales (POS)</b>, tap the products your customer is buying, adjust quantities in the cart, then press <b>Checkout</b>. The sale is recorded in your shop right away. You can also record a sale by amount under <b>Accounting</b>.</div></details>
       <details class="faq"><summary>How do I add a product?</summary>
-        <div class="faq-body">Go to <b>Products</b> and press <b>Add Product</b>. Enter the name, unit, price, stock available and the low-stock alert limit — for example Badam, 50 kg at Rs 2,800 per kg, alert at 5 kg.</div></details>
+        <div class="faq-body">Go to <b>Products</b> and press <b>Add Product</b>. Enter the name, category, unit, price, cost price, stock and the low-stock alert limit — for example Sugar 1kg (Grocery), a T-Shirt (Clothing) or Shampoo (Cosmetics). SKU is optional, for your own codes or barcodes.</div></details>
       <details class="faq"><summary>How do low-stock alerts work?</summary>
         <div class="faq-body">When a product's stock falls to or below its alert limit, DukaanOS flags it on the dashboard, in the bell badge, and in the Products list as <b>Low Stock</b> — so you can reorder before you run out.</div></details>
+      <details class="faq"><summary>Which businesses does DukaanOS support?</summary>
+        <div class="faq-body">All of them — general store, grocery / kiryana, dry fruits, pharmacy, clothing, electronics, mobile shop, bakery, restaurant / cafe, hardware, cosmetics, stationery and more. Pick your business type when you create your account, and use categories, units (kg, litre, piece, pair, bottle…) and SKUs that fit your trade.</div></details>
+      <details class="faq"><summary>How does udhaar (customer credit) work?</summary>
+        <div class="faq-body">Open <b>Customers &amp; Udhaar</b>, add the customer once, then use <b>+ Udhaar</b> when they take goods on credit and <b>Payment</b> when they pay you back. Each customer's balance and your total outstanding update right away.</div></details>
+      <details class="faq"><summary>What can the AI agent answer?</summary>
+        <div class="faq-body">The agent reads your live business data — try <b>What should I reorder?</b>, <b>How much profit?</b>, <b>Total udhaar?</b> or <b>Stock value?</b>. It needs the backend running, like the rest of the dashboard.</div></details>
       <details class="faq"><summary>How do I record an expense?</summary>
         <div class="faq-body">Open <b>Accounting</b>, fill in the expense title and amount (rent, electricity, transport — anything), and press <b>Save Expense</b>. Your net and Profit &amp; Loss update immediately.</div></details>
       <details class="faq"><summary>The dashboard says the backend is offline. What do I do?</summary>
@@ -1167,9 +1256,13 @@
       <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>
       Money
     </button>
+    <button data-nav="customers">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 14.9c1.9.8 3 2.4 3 5.1"/></svg>
+      Udhaar
+    </button>
     <button data-nav="assistant">
       <svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
-      Assistant
+      Agent
     </button>
   </nav>
 </section>
@@ -1181,23 +1274,36 @@
     <p class="sub" id="pmSub">Add a new item to your shop's stock.</p>
     <div id="pmError" class="alert err hidden" role="alert"></div>
     <label class="field"><span>Product name</span>
-      <input class="input" id="pmName" type="text" placeholder="e.g. Badam" required>
+      <input class="input" id="pmName" type="text" placeholder="e.g. Sugar 1kg / T-Shirt / Shampoo" required>
     </label>
     <div class="grid2">
-      <label class="field"><span>Unit</span>
-        <select class="input" id="pmUnit">
-          <option value="kg">kg</option><option value="g">g</option><option value="litre">litre</option>
-          <option value="piece">piece</option><option value="packet">packet</option><option value="dozen">dozen</option>
-          <option value="box">box</option>
-        </select>
+      <label class="field"><span>Category</span>
+        <input class="input" id="pmCategory" type="text" list="categoryNames" placeholder="e.g. Grocery / Clothing / Medicine">
+        <datalist id="categoryNames"></datalist>
       </label>
-      <label class="field"><span>Price per unit (Rs)</span>
-        <input class="input" id="pmPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 2800" required>
+      <label class="field"><span>SKU (optional)</span>
+        <input class="input" id="pmSku" type="text" placeholder="e.g. GR-001 or barcode">
       </label>
     </div>
     <div class="grid2">
+      <label class="field"><span>Unit</span>
+        <select class="input" id="pmUnit">
+          <option value="piece">piece</option><option value="kg">kg</option><option value="g">g</option>
+          <option value="litre">litre</option><option value="ml">ml</option><option value="dozen">dozen</option>
+          <option value="pack">pack</option><option value="box">box</option><option value="bottle">bottle</option>
+          <option value="pair">pair</option>
+        </select>
+      </label>
+      <label class="field"><span>Selling price per unit (Rs)</span>
+        <input class="input" id="pmPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 250" required>
+      </label>
+    </div>
+    <label class="field"><span>Cost price per unit (Rs)</span>
+      <input class="input" id="pmCost" type="number" min="0" step="any" inputmode="decimal" placeholder="What you paid for it, e.g. 200">
+    </label>
+    <div class="grid2">
       <label class="field"><span>Stock available</span>
-        <input class="input" id="pmStock" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 50" required>
+        <input class="input" id="pmStock" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 100" required>
       </label>
       <label class="field"><span>Low-stock alert at</span>
         <input class="input" id="pmLimit" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 5" required>
@@ -1220,6 +1326,31 @@
       <button type="button" class="btn danger" id="dmConfirm">Yes, Delete</button>
     </div>
   </div>
+</div>
+
+<!-- Udhaar modal -->
+<div id="udhaarModal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="umTitle">
+  <form class="modal" id="udhaarForm" novalidate>
+    <h3 id="umTitle">Record Udhaar</h3>
+    <p class="sub" id="umSub">Add credit or a payment for this customer.</p>
+    <div id="umError" class="alert err hidden" role="alert"></div>
+    <label class="field"><span>Type</span>
+      <select class="input" id="umType">
+        <option value="udhaar">Udhaar — customer owes me</option>
+        <option value="payment">Payment received — customer paid me</option>
+      </select>
+    </label>
+    <label class="field"><span>Amount (Rs)</span>
+      <input class="input" id="umAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1500" required>
+    </label>
+    <label class="field"><span>Note (optional)</span>
+      <input class="input" id="umNote" type="text" placeholder="e.g. Monthly grocery / cash paid">
+    </label>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" id="umCancel">Cancel</button>
+      <button type="submit" class="btn" id="umSave">Save</button>
+    </div>
+  </form>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -1319,7 +1450,13 @@
     activity: [],
     cart: {},
     posSearch: "",
-    posFilter: "all"
+    posFilter: "all",
+    customers: [],
+    udhaarSummary: null,
+    customerSearch: "",
+    udhaarCustomer: null,
+    businessType: "",
+    agentInsights: null
   };
 
   /* ---------- auth ---------- */
@@ -1331,19 +1468,30 @@
   function showApp(){
     $("authView").classList.add("hidden");
     $("appView").classList.remove("hidden");
-    var shop = "";
-    try { shop = localStorage.getItem("dukaanos_shop") || ""; } catch(e){}
-    setShopName(shop || "My Shop");
+    var shop = "", btype = "";
+    try {
+      shop = localStorage.getItem("dukaanos_shop") || "";
+      btype = localStorage.getItem("dukaanos_business_type") || "";
+    } catch(e){}
+    state.businessType = btype;
+    setShopName(shop || "My Business", btype);
     switchView("dashboard");
     loadAll();
   }
-  function setShopName(name){
+  function setShopName(name, businessType){
+    if(businessType != null) state.businessType = businessType || "";
     var ini = (String(name).trim().charAt(0) || "S").toUpperCase();
     $("shopNameSide").textContent = name;
     $("shopAvatar").textContent = ini;
     $("shopNameTop").textContent = name;
     $("shopAvatarTop").textContent = ini;
     $("greetShop").textContent = name;
+    var bt = state.businessType || "";
+    $("shopTypeSide").textContent = bt || "Business owner";
+    $("shopTypeTop").textContent = bt || "Business Owner";
+    var tag = $("greetBusiness");
+    tag.textContent = bt;
+    tag.classList.toggle("hidden", !bt);
   }
   function renderGreeting(){
     var h = new Date().getHours();
@@ -1358,14 +1506,17 @@
     try {
       localStorage.setItem("dukaanos_token", data.token || "");
       localStorage.setItem("dukaanos_shop", (data.shop && data.shop.name) || "");
+      localStorage.setItem("dukaanos_business_type", (data.shop && data.shop.business_type) || "");
     } catch(e){}
   }
   function logout(message){
     try {
       localStorage.removeItem("dukaanos_token");
       localStorage.removeItem("dukaanos_shop");
+      localStorage.removeItem("dukaanos_business_type");
     } catch(e){}
     state.dashboard = null; state.products = []; state.alerts = []; state.activity = []; state.cart = {};
+    state.customers = []; state.udhaarSummary = null; state.agentInsights = null; state.businessType = "";
     showAuth();
     if(message) showAuthError(message);
   }
@@ -1396,10 +1547,10 @@
     $("tabSignup").classList.toggle("active", !login);
     $("loginForm").classList.toggle("hidden", !login);
     $("signupForm").classList.toggle("hidden", login);
-    $("authTitle").innerHTML = login ? "Welcome <span>Back.</span>" : "Create your <span>shop.</span>";
+    $("authTitle").innerHTML = login ? "Welcome <span>Back.</span>" : "Create your <span>business.</span>";
     $("authSub").textContent = login
       ? "Pull the cord to illuminate your path"
-      : "Set up your shop in under a minute — then add your first product.";
+      : "Any business — grocery, pharmacy, clothing, electronics and more. Set up in under a minute.";
     hideAuthError();
   }
   $("tabLogin").addEventListener("click", function(){ setAuthTab("login"); });
@@ -1445,21 +1596,22 @@
     hideAuthError();
     var body = {
       shop_name: $("suShop").value.trim(),
+      business_type: $("suBusinessType").value,
       owner_name: $("suOwner").value.trim(),
       phone: $("suPhone").value.trim(),
       email: $("suEmail").value.trim(),
       password: $("suPassword").value
     };
     if(!body.shop_name || !body.owner_name || !body.phone || !body.email || !body.password){
-      showAuthError("Please fill in all the fields to create your shop.");
+      showAuthError("Please fill in all the fields to create your business.");
       return;
     }
     var btn = $("signupBtn");
-    setBusy(btn, true, "Creating your shop…");
+    setBusy(btn, true, "Creating your business…");
     api("/auth/signup", { method:"POST", auth:false, body:body })
       .then(function(data){
         saveSession(data);
-        toast("Your shop is ready. Welcome to DukaanOS!");
+        toast("Your business is ready. Welcome to DukaanOS!");
         showApp();
       })
       .catch(function(err){ showAuthError(err.message); })
@@ -1475,12 +1627,13 @@
     pos:       ["Sales (POS)", "Tap products, build a cart, and check out."],
     products:  ["Products", "Your stock, prices and low-stock warnings."],
     money:     ["Accounting", "Sales, expenses, profit and loss — all in one place."],
-    assistant: ["AI Assistant", "Insights and answers from your live shop data."],
+    customers: ["Customers & Udhaar", "Who owes you, how much, and payments received."],
+    assistant: ["AI Agent", "Insights and answers from your live business data."],
     help:      ["Help & Support", "Connection settings and common questions."]
   };
   function switchView(view){
     state.view = view;
-    ["dashboard","pos","products","money","assistant","help"].forEach(function(v){
+    ["dashboard","pos","products","money","customers","assistant","help"].forEach(function(v){
       var el = $("view-" + v);
       el.classList.toggle("hidden", v !== view);
       if(v === view){ el.classList.remove("view-anim"); void el.offsetWidth; el.classList.add("view-anim"); }
@@ -1500,6 +1653,7 @@
     b.addEventListener("click", function(){ switchView(b.getAttribute("data-goto")); });
   });
   $("qaPos").addEventListener("click", function(){ switchView("pos"); });
+  $("qaUdhaar").addEventListener("click", function(){ switchView("customers"); });
   $("qaAddProduct").addEventListener("click", function(){ openProductModal(null); });
   $("bellBtn").addEventListener("click", function(){
     if(state.alerts.length > 0){
@@ -1530,16 +1684,24 @@
     Promise.all([
       api("/dashboard"),
       api("/products"),
-      api("/alerts/low-stock")
+      api("/alerts/low-stock"),
+      api("/customers").catch(function(){ return null; }),
+      api("/udhaar/summary").catch(function(){ return null; })
     ]).then(function(results){
       state.dashboard = results[0] || {};
       state.products = Array.isArray(results[1]) ? results[1] : [];
       state.alerts = Array.isArray(results[2]) ? results[2] : [];
+      if(Array.isArray(results[3])) state.customers = results[3];
+      if(results[4]) state.udhaarSummary = results[4];
       showAppError(null);
       setConn("on", "Backend connected");
       if(state.dashboard.shop){
-        setShopName(state.dashboard.shop);
-        try { localStorage.setItem("dukaanos_shop", state.dashboard.shop); } catch(e){}
+        var bt = state.dashboard.business_type || state.businessType || "";
+        setShopName(state.dashboard.shop, bt);
+        try {
+          localStorage.setItem("dukaanos_shop", state.dashboard.shop);
+          if(bt) localStorage.setItem("dukaanos_business_type", bt);
+        } catch(e){}
       }
       renderAll();
     }).catch(function(err){
@@ -1602,6 +1764,7 @@
     renderProducts();
     renderMoney();
     renderPos();
+    renderCustomers();
     renderInsights();
     var low = state.alerts.length;
     ["navLowBadge","navLowBadgeMobile","bellBadge"].forEach(function(id){
@@ -1613,6 +1776,15 @@
     dl.innerHTML = state.products.map(function(p){
       return '<option value="' + esc(p.name) + '"></option>';
     }).join("");
+    var cats = {};
+    state.products.forEach(function(x){ if(x.category) cats[x.category] = true; });
+    $("categoryNames").innerHTML = Object.keys(cats).sort().map(function(c){
+      return '<option value="' + esc(c) + '"></option>';
+    }).join("");
+    var owing = state.customers.filter(function(c){ return (Number(c.balance) || 0) > 0; }).length;
+    var ub = $("navUdhaarBadge");
+    ub.textContent = owing;
+    ub.classList.toggle("hidden", owing === 0);
   }
 
   function renderDashboard(){
@@ -1721,7 +1893,10 @@
     return state.products.filter(function(p){
       if(state.filter === "low" && !p.low_stock) return false;
       if(state.filter === "in" && p.low_stock) return false;
-      if(state.search && String(p.name || "").toLowerCase().indexOf(state.search) === -1) return false;
+      if(state.search){
+        var hay = [p.name, p.category, p.sku].join(" ").toLowerCase();
+        if(hay.indexOf(state.search) === -1) return false;
+      }
       return true;
     });
   }
@@ -1744,12 +1919,13 @@
     $("productSummary").innerHTML =
       '<span class="sum-chip">Products <b>' + esc(num(state.products.length)) + '</b></span>' +
       '<span class="sum-chip">Stock value <b>' + esc(money(stockValue())) + '</b></span>' +
-      '<span class="sum-chip' + (lowCount > 0 ? ' warn-chip' : '') + '">Low stock <b>' + esc(num(lowCount)) + '</b></span>';
+      '<span class="sum-chip' + (lowCount > 0 ? ' warn-chip' : '') + '">Low stock <b>' + esc(num(lowCount)) + '</b></span>' +
+      '<span class="sum-chip">Categories <b>' + esc(num(Object.keys(state.products.reduce(function(a,x){ if(x.category) a[x.category]=1; return a; }, {})).length)) + '</b></span>';
 
     if(state.products.length === 0){
       wrap.innerHTML =
         '<div class="empty"><div class="eic">' + ICONS.box + '</div>' +
-        '<b>No products yet</b><p>Add your first product — for example Badam, 50 kg at Rs 2,800 per kg — and DukaanOS will watch its stock for you.</p>' +
+        '<b>No products yet</b><p>Add your first product — sugar, a T-shirt, shampoo, anything you sell — and DukaanOS will watch its stock for you.</p>' +
         '<button class="btn" type="button" id="emptyAddBtn">Add Your First Product</button></div>';
       $("emptyAddBtn").addEventListener("click", function(){ openProductModal(null); });
       return;
@@ -1764,8 +1940,11 @@
     var rows = list.map(function(p){
       return '<tr>' +
         '<td><div class="prod-cell"><div class="pavatar">' + initial(p.name) + '</div>' +
-          '<div style="min-width:0"><b>' + esc(p.name) + '</b><span>per ' + esc(p.unit || "unit") + '</span></div></div></td>' +
-        '<td class="num">' + esc(money(p.price)) + '</td>' +
+          '<div style="min-width:0"><b>' + esc(p.name) + '</b><span>per ' + esc(p.unit || "unit") +
+            (p.sku ? ' · <span class="sku-tag">SKU ' + esc(p.sku) + '</span>' : '') + '</span></div></div></td>' +
+        '<td>' + (p.category ? '<span class="cat-pill">' + esc(p.category) + '</span>' : '<span style="color:var(--muted)">—</span>') + '</td>' +
+        '<td class="num">' + esc(money(p.price)) +
+          ((Number(p.cost_price) || 0) > 0 ? '<div style="font-size:11.5px;color:var(--muted);font-weight:600">cost ' + esc(money(p.cost_price)) + '</div>' : '') + '</td>' +
         '<td><span class="num">' + esc(num(p.stock)) + ' ' + esc(p.unit || "") + '</span>' +
           '<div class="stockbar"><i class="' + (p.low_stock ? "low" : "") + '" style="width:' + stockPct(p) + '%"></i></div></td>' +
         '<td class="num">' + esc(num(p.low_stock_limit)) + ' ' + esc(p.unit || "") + '</td>' +
@@ -1781,11 +1960,14 @@
       return '<div class="prod-card">' +
         '<div class="pc-top"><div class="pavatar">' + initial(p.name) + '</div>' +
           '<div style="flex:1;min-width:0"><b style="display:block;word-break:break-word">' + esc(p.name) + '</b>' +
-          '<span style="font-size:12px;color:var(--muted)">per ' + esc(p.unit || "unit") + '</span></div>' + badge(p) + '</div>' +
+          '<span style="font-size:12px;color:var(--muted)">per ' + esc(p.unit || "unit") +
+            (p.sku ? ' · SKU ' + esc(p.sku) : '') + '</span></div>' + badge(p) + '</div>' +
+        (p.category ? '<div style="margin-bottom:12px"><span class="cat-pill">' + esc(p.category) + '</span></div>' : '') +
         '<div class="pc-grid">' +
           '<div><span>Price</span><b>' + esc(money(p.price)) + '</b></div>' +
           '<div><span>Stock</span><b>' + esc(num(p.stock)) + ' ' + esc(p.unit || "") + '</b></div>' +
           '<div><span>Alert at</span><b>' + esc(num(p.low_stock_limit)) + ' ' + esc(p.unit || "") + '</b></div>' +
+          '<div><span>Cost price</span><b>' + ((Number(p.cost_price)||0) > 0 ? esc(money(p.cost_price)) : "—") + '</b></div>' +
           '<div><span>Stock value</span><b>' + esc(money((Number(p.price)||0) * (Number(p.stock)||0))) + '</b></div>' +
         '</div>' +
         '<div class="stockbar" style="width:100%;margin:0 0 13px"><i class="' + (p.low_stock ? "low" : "") + '" style="width:' + stockPct(p) + '%"></i></div>' +
@@ -1796,7 +1978,7 @@
     }).join("");
 
     wrap.innerHTML =
-      '<table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Alert At</th><th>Stock Value</th><th>Status</th><th style="text-align:right">Actions</th></tr></thead>' +
+      '<table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Alert At</th><th>Stock Value</th><th>Status</th><th style="text-align:right">Actions</th></tr></thead>' +
       '<tbody>' + rows + '</tbody></table>' +
       '<div class="prod-cards">' + cards + '</div>';
 
@@ -1875,10 +2057,13 @@
     $("pmTitle").textContent = product ? "Edit Product" : "Add Product";
     $("pmSub").textContent = product
       ? "Update the price, stock or alert limit for this item."
-      : "Add a new item to your shop's stock.";
+      : "Add a new item to your business stock — any category, any unit.";
     $("pmName").value = product ? (product.name || "") : "";
-    $("pmUnit").value = product ? (product.unit || "kg") : "kg";
+    $("pmCategory").value = product ? (product.category || "") : "";
+    $("pmSku").value = product ? (product.sku || "") : "";
+    $("pmUnit").value = product ? (product.unit || "piece") : "piece";
     $("pmPrice").value = product ? product.price : "";
+    $("pmCost").value = product && product.cost_price != null ? product.cost_price : "";
     $("pmStock").value = product ? product.stock : "";
     $("pmLimit").value = product ? product.low_stock_limit : 5;
     $("pmError").classList.add("hidden");
@@ -1892,17 +2077,22 @@
 
   $("productForm").addEventListener("submit", function(e){
     e.preventDefault();
+    var costVal = parseFloat($("pmCost").value);
     var body = {
       name: $("pmName").value.trim(),
+      category: $("pmCategory").value.trim(),
+      sku: $("pmSku").value.trim(),
       unit: $("pmUnit").value,
       price: parseFloat($("pmPrice").value),
+      cost_price: isNaN(costVal) ? 0 : costVal,
       stock: parseFloat($("pmStock").value),
       low_stock_limit: parseFloat($("pmLimit").value)
     };
     var errBox = $("pmError");
     function fail(msg){ errBox.textContent = msg; errBox.classList.remove("hidden"); }
     if(!body.name){ fail("Please enter the product name."); return; }
-    if(isNaN(body.price) || body.price < 0){ fail("Please enter a valid price."); return; }
+    if(isNaN(body.price) || body.price < 0){ fail("Please enter a valid selling price."); return; }
+    if(body.cost_price < 0){ fail("Cost price cannot be negative."); return; }
     if(isNaN(body.stock) || body.stock < 0){ fail("Please enter the stock available."); return; }
     if(isNaN(body.low_stock_limit) || body.low_stock_limit < 0){ fail("Please enter the low-stock alert limit."); return; }
     errBox.classList.add("hidden");
@@ -1914,7 +2104,7 @@
       : api("/products", { method:"POST", body:body });
     req.then(function(){
       closeProductModal();
-      toast(state.editingId != null ? "Product updated." : body.name + " added to your shop.");
+      toast(state.editingId != null ? "Product updated." : body.name + " added to your business.");
       loadAll();
     }).catch(function(err){
       if(err.status === 401){ closeProductModal(); logout("Your session has expired. Please log in again."); return; }
@@ -1951,7 +2141,7 @@
   });
 
   document.addEventListener("keydown", function(e){
-    if(e.key === "Escape"){ closeProductModal(); closeDeleteModal(); }
+    if(e.key === "Escape"){ closeProductModal(); closeDeleteModal(); closeUdhaarModal(); }
   });
 
   /* ---------- sales & expenses ---------- */
@@ -2029,7 +2219,10 @@
     var list = state.products.filter(function(x){
       if(state.posFilter === "low" && !x.low_stock) return false;
       if(state.posFilter === "in" && x.low_stock) return false;
-      if(state.posSearch && String(x.name || "").toLowerCase().indexOf(state.posSearch) === -1) return false;
+      if(state.posSearch){
+        var hay = [x.name, x.category, x.sku].join(" ").toLowerCase();
+        if(hay.indexOf(state.posSearch) === -1) return false;
+      }
       return true;
     });
     if(state.products.length === 0){
@@ -2058,7 +2251,7 @@
         return '<div class="pos-card">' +
           '<div class="pavatar">' + initial(x.name) + '</div>' +
           '<h4>' + esc(x.name) + '</h4>' +
-          '<p class="pc-meta">' + esc(num(x.stock)) + ' ' + esc(x.unit || "") + ' left' +
+          '<p class="pc-meta">' + (x.category ? esc(x.category) + ' · ' : '') + esc(num(x.stock)) + ' ' + esc(x.unit || "") + ' left' +
             (x.low_stock ? ' · <span style="color:#ff9a9a;font-weight:700">Low stock</span>' : '') + '</p>' +
           '<p class="pc-price">' + esc(money(x.price)) + ' <span>/ ' + esc(x.unit || "unit") + '</span></p>' +
           control + '</div>';
@@ -2144,7 +2337,145 @@
     }).then(function(){ setBusy(btn, false); renderPos(); });
   });
 
-  /* ---------- AI Assistant & insights ---------- */
+
+  /* ---------- Customers & Udhaar ---------- */
+  function udhaarOutstanding(){
+    if(state.udhaarSummary && state.udhaarSummary.total_outstanding != null)
+      return Number(state.udhaarSummary.total_outstanding) || 0;
+    return state.customers.reduce(function(sum,c){
+      var b = Number(c.balance) || 0;
+      return sum + (b > 0 ? b : 0);
+    }, 0);
+  }
+  function renderCustomers(){
+    var outstanding = udhaarOutstanding();
+    var owing = state.customers.filter(function(c){ return (Number(c.balance) || 0) > 0; }).length;
+    var entries = state.udhaarSummary && state.udhaarSummary.entries != null
+      ? Number(state.udhaarSummary.entries) || 0 : null;
+    $("udhaarStats").innerHTML =
+      statCard(ICONS.wallet, "amber", "Total Outstanding", money(outstanding),
+        owing === 0 ? "No customer owes you anything" : owing + (owing === 1 ? " customer owes" : " customers owe") + " you money",
+        outstanding > 0 ? "alert-stat" : "") +
+      statCard(ICONS.box, "green", "Customers", num(state.customers.length),
+        state.customers.length === 0 ? "Add your first customer" : "Saved in your business") +
+      statCard(ICONS.chart, "blue", "Udhaar Entries", entries == null ? "—" : num(entries),
+        "Credit and payment records so far");
+    animateCounters($("udhaarStats"));
+    $("udhaarTotalChip").textContent = money(outstanding);
+
+    var list = state.customers.filter(function(c){
+      if(!state.customerSearch) return true;
+      return [c.name, c.phone].join(" ").toLowerCase().indexOf(state.customerSearch) !== -1;
+    }).slice().sort(function(a,b){ return (Number(b.balance)||0) - (Number(a.balance)||0); });
+
+    if(state.customers.length === 0){
+      $("customerList").innerHTML =
+        '<div class="empty"><div class="eic">' + ICONS.wallet + '</div>' +
+        '<b>No customers yet</b><p>Add a customer on the left, then record their udhaar here whenever they take goods on credit.</p></div>';
+      return;
+    }
+    if(list.length === 0){
+      $("customerList").innerHTML =
+        '<div class="empty"><div class="eic">' + ICONS.check + '</div>' +
+        '<b>Nothing matches</b><p>No customers match this search.</p></div>';
+      return;
+    }
+    $("customerList").innerHTML = list.map(function(c){
+      var bal = Number(c.balance) || 0;
+      return '<div class="cust-row">' +
+        '<div class="pavatar">' + initial(c.name) + '</div>' +
+        '<div class="grow"><b>' + esc(c.name) + '</b>' +
+          '<span>' + (c.phone ? esc(c.phone) : "No phone saved") + '</span></div>' +
+        '<span class="' + (bal > 0 ? "balance-owe" : "balance-clear") + '">' +
+          (bal > 0 ? esc(money(bal)) + " due" : "Clear") + '</span>' +
+        '<span class="cust-actions">' +
+          '<button class="btn small" type="button" data-udhaar="' + esc(c.id) + '">+ Udhaar</button>' +
+          '<button class="btn ghost small" type="button" data-payment="' + esc(c.id) + '">Payment</button>' +
+        '</span></div>';
+    }).join("");
+    $("customerList").querySelectorAll("[data-udhaar]").forEach(function(b){
+      b.addEventListener("click", function(){ openUdhaarModal(b.getAttribute("data-udhaar"), "udhaar"); });
+    });
+    $("customerList").querySelectorAll("[data-payment]").forEach(function(b){
+      b.addEventListener("click", function(){ openUdhaarModal(b.getAttribute("data-payment"), "payment"); });
+    });
+  }
+  $("customerSearch").addEventListener("input", function(e){
+    state.customerSearch = e.target.value.trim().toLowerCase();
+    renderCustomers();
+  });
+  $("customerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = $("custName").value.trim();
+    var phone = $("custPhone").value.trim();
+    if(!name){ toast("Please enter the customer name.", true); return; }
+    var btn = $("customerBtn");
+    setBusy(btn, true, "Adding…");
+    api("/customers", { method:"POST", body:{ name:name, phone:phone } })
+      .then(function(){
+        $("custName").value = ""; $("custPhone").value = "";
+        toast(name + " added to your customers.");
+        loadAll();
+      })
+      .catch(function(err){
+        if(err.status === 401){ logout("Your session has expired. Please log in again."); return; }
+        toast(err.message, true);
+      })
+      .then(function(){ setBusy(btn, false); });
+  });
+  function openUdhaarModal(customerId, type){
+    var c = state.customers.filter(function(x){ return String(x.id) === String(customerId); })[0];
+    if(!c) return;
+    state.udhaarCustomer = c;
+    $("umType").value = type || "udhaar";
+    $("umTitle").textContent = (type === "payment" ? "Payment from " : "Udhaar for ") + c.name;
+    $("umSub").textContent = "Current balance: " + money(c.balance) +
+      ((Number(c.balance) || 0) > 0 ? " due." : " — all clear.");
+    $("umAmount").value = "";
+    $("umNote").value = "";
+    $("umError").classList.add("hidden");
+    $("udhaarModal").classList.remove("hidden");
+    setTimeout(function(){ $("umAmount").focus(); }, 60);
+  }
+  function closeUdhaarModal(){
+    $("udhaarModal").classList.add("hidden");
+    state.udhaarCustomer = null;
+  }
+  $("umCancel").addEventListener("click", closeUdhaarModal);
+  $("udhaarModal").addEventListener("click", function(e){ if(e.target === this) closeUdhaarModal(); });
+  $("udhaarForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!state.udhaarCustomer) return;
+    var amount = parseFloat($("umAmount").value);
+    var type = $("umType").value;
+    var errBox = $("umError");
+    function fail(msg){ errBox.textContent = msg; errBox.classList.remove("hidden"); }
+    if(isNaN(amount) || amount <= 0){ fail("Please enter a valid amount."); return; }
+    errBox.classList.add("hidden");
+    var customer = state.udhaarCustomer;
+    var btn = $("umSave");
+    setBusy(btn, true, "Saving…");
+    api("/udhaar", { method:"POST", body:{
+      customer_id: customer.id,
+      amount: type === "payment" ? -amount : amount,
+      note: $("umNote").value.trim()
+    }})
+      .then(function(res){
+        closeUdhaarModal();
+        var bal = res && res.balance != null ? res.balance : null;
+        toast(type === "payment"
+          ? "Payment received from " + customer.name + ": " + money(amount) + (bal != null ? ". Balance now " + money(bal) + "." : ".")
+          : "Udhaar recorded for " + customer.name + ": " + money(amount) + (bal != null ? ". Balance now " + money(bal) + "." : "."));
+        loadAll();
+      })
+      .catch(function(err){
+        if(err.status === 401){ closeUdhaarModal(); logout("Your session has expired. Please log in again."); return; }
+        fail(err.message);
+      })
+      .then(function(){ setBusy(btn, false); });
+  });
+
+  /* ---------- AI Agent & insights ---------- */
   function topValueProduct(){
     if(state.products.length === 0) return null;
     return state.products.slice().sort(function(a,b){
@@ -2153,72 +2484,36 @@
   }
   function renderInsights(){
     var d = state.dashboard || {};
-    var sales = Number(d.total_sales) || 0;
-    var margin = sales > 0 ? Math.round(((Number(d.net)||0) / sales) * 100) : 0;
-    var top = topValueProduct();
+    var ins = state.agentInsights || {};
+    var lowCount = ins.low_stock_count != null ? Number(ins.low_stock_count) || 0 : state.alerts.length;
+    var sv = ins.stock_value != null ? Number(ins.stock_value) || 0 : stockValue();
+    var net = ins.net != null ? Number(ins.net) || 0 : (Number(d.net) || 0);
+    var sales = ins.total_sales != null ? Number(ins.total_sales) || 0 : (Number(d.total_sales) || 0);
+    var udhaar = ins.udhaar_outstanding != null ? Number(ins.udhaar_outstanding) || 0 : udhaarOutstanding();
     var lowNames = state.alerts.map(function(x){ return x.name; }).join(", ");
     function card(icon, cls, value, label, text){
       return '<div class="insight"><div class="sic ' + cls + '">' + icon + '</div>' +
         '<b>' + esc(value) + '</b><span>' + esc(label) + '</span><p>' + esc(text) + '</p></div>';
     }
     $("insightGrid").innerHTML =
-      card(ICONS.bell, "amber", num(state.alerts.length) + (state.alerts.length === 1 ? " item" : " items"),
+      card(ICONS.bell, "amber", num(lowCount) + (lowCount === 1 ? " item" : " items"),
         "Reorder Alert",
-        state.alerts.length ? ("Running low: " + lowNames + ". Reorder before you run out.")
-                            : "Nothing is running low. Your shelves look healthy.") +
-      card(ICONS.box, "green", money(stockValue()), "Stock Value",
-        "Total value of everything currently on your shelves.") +
-      card(ICONS.chart, "blue", margin + "%", "Profit Margin",
-        sales > 0 ? ("You keep " + margin + "% of sales after expenses. Net so far: " + money(d.net) + ".")
-                  : "Record your first sale and your margin will appear here.") +
-      card(ICONS.wallet, "violet", top ? top.name : "—", "Top Stock Value",
-        top ? (num(top.stock) + " " + (top.unit || "") + " worth " +
-               money((Number(top.price)||0)*(Number(top.stock)||0)) + " on the shelf.")
-            : "Add products to see which one holds the most value.");
+        lowCount > 0 ? ("Running low" + (lowNames ? ": " + lowNames : "") + ". Reorder before you run out.")
+                     : "Nothing is running low. Your shelves look healthy.") +
+      card(ICONS.box, "green", money(sv), "Stock Value",
+        "Total value of everything currently in your stock.") +
+      card(ICONS.chart, "blue", money(net), "Net Profit",
+        sales > 0 ? ("Sales of " + money(sales) + " minus expenses.")
+                  : "Record your first sale and your profit will appear here.") +
+      card(ICONS.wallet, "violet", money(udhaar), "Udhaar Outstanding",
+        udhaar > 0 ? "Customers still owe you this amount. See Customers & Udhaar."
+                   : "No customer owes you anything right now.");
   }
-  function assistantAnswer(q){
-    var d = state.dashboard || {};
-    var sales = Number(d.total_sales) || 0, expenses = Number(d.total_expenses) || 0;
-    var net = Number(d.net) || 0;
-    var margin = sales > 0 ? Math.round((net / sales) * 100) : 0;
-    var t = q.toLowerCase();
-    function has(){ for(var i=0;i<arguments.length;i++) if(t.indexOf(arguments[i]) !== -1) return true; return false; }
-    if(has("reorder","low","running out","alert","restock")){
-      if(state.alerts.length === 0) return "Good news — nothing is running low right now. All " + num(state.products.length) + " products are above their alert limits.";
-      return "You should reorder " + state.alerts.length + (state.alerts.length===1?" item":" items") + ": " +
-        state.alerts.map(function(x){ return "<b>" + esc(x.name) + "</b> (" + esc(num(x.stock)) + " " + esc(x.unit||"") + " left, alert at " + esc(num(x.low_stock_limit)) + ")"; }).join(", ") + ".";
-    }
-    if(has("profit","net","margin","earn","kamai","munafa")){
-      return "Your net is <b>" + esc(money(net)) + "</b> — sales of " + esc(money(sales)) + " minus expenses of " + esc(money(expenses)) +
-        (sales > 0 ? ". That is a profit margin of <b>" + margin + "%</b>." : ". Record a sale to start building profit.");
-    }
-    if(has("expense","kharcha","cost","spend")){
-      return "Total expenses recorded so far: <b>" + esc(money(expenses)) + "</b>. Against sales of " + esc(money(sales)) + ", your net is <b>" + esc(money(net)) + "</b>.";
-    }
-    if(has("sale","revenue","sold","bikri","income")){
-      return "Total sales recorded so far: <b>" + esc(money(sales)) + "</b>. After " + esc(money(expenses)) + " in expenses, your net is <b>" + esc(money(net)) + "</b>" +
-        (sales > 0 ? " (" + margin + "% margin)." : ". Use Sales (POS) to record your first sale.");
-    }
-    if(has("value","worth","top","best","most")){
-      var top = topValueProduct();
-      if(!top) return "You have no products yet. Add your first product and I can tell you where your money is sitting.";
-      return "Your shelves hold <b>" + esc(money(stockValue())) + "</b> of stock in total. The biggest chunk is <b>" + esc(top.name) + "</b>: " +
-        esc(num(top.stock)) + " " + esc(top.unit||"") + " worth " + esc(money((Number(top.price)||0)*(Number(top.stock)||0))) + ".";
-    }
-    if(has("stock","inventory","product","shelf","shelves")){
-      if(state.products.length === 0) return "Your catalogue is empty. Add your first product from the Products page.";
-      return "You have <b>" + esc(num(state.products.length)) + " products</b> worth <b>" + esc(money(stockValue())) + "</b> on the shelves: " +
-        state.products.map(function(x){ return esc(x.name) + " (" + esc(num(x.stock)) + " " + esc(x.unit||"") + (x.low_stock ? ", low" : "") + ")"; }).join(", ") + ".";
-    }
-    if(has("hello","hi","salam","assalam")){
-      return "Walaikum assalam! Ask me about your sales, stock, expenses, profit — or tap a question above for a quick summary.";
-    }
-    if(has("help","what can you","kaise","how")){
-      return "I answer from your live shop data. Try: <b>shop summary</b>, <b>what should I reorder</b>, <b>how are my sales</b>, <b>what is my profit</b>, or <b>which product holds the most stock value</b>.";
-    }
-    return "Here is your shop at a glance: <b>" + esc(num(state.products.length)) + " products</b> worth <b>" + esc(money(stockValue())) + "</b>, " +
-      "sales <b>" + esc(money(sales)) + "</b>, expenses <b>" + esc(money(expenses)) + "</b>, net <b>" + esc(money(net)) + "</b>" +
-      (state.alerts.length ? ", and <b>" + state.alerts.length + " item(s) running low</b> (" + state.alerts.map(function(x){ return esc(x.name); }).join(", ") + ")." : ", with nothing running low.");
+  function formatAgentAnswer(text){
+    var html = esc(text);
+    html = html.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    html = html.split(String.fromCharCode(10)).join("<br>");
+    return html;
   }
   function addMsg(text, who){
     var log = $("chatLog");
@@ -2227,12 +2522,38 @@
     if(who === "user") div.textContent = text; else div.innerHTML = text;
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
+    return div;
   }
+  var agentBusy = false;
   function askAssistant(q){
     q = String(q || "").trim();
-    if(!q) return;
+    if(!q || agentBusy) return;
     addMsg(q, "user");
-    setTimeout(function(){ addMsg(assistantAnswer(q), "bot"); }, 320);
+    agentBusy = true;
+    var typing = addMsg('<span class="typing" aria-label="Agent is thinking"><i></i><i></i><i></i></span>', "bot");
+    api("/agent/chat", { method:"POST", body:{ message:q } })
+      .then(function(res){
+        typing.remove();
+        if(res && res.insights){
+          state.agentInsights = res.insights;
+          renderInsights();
+        }
+        if(res && res.business_type){
+          state.businessType = res.business_type;
+          try { localStorage.setItem("dukaanos_business_type", res.business_type); } catch(e){}
+          setShopName(res.shop || $("shopNameTop").textContent, res.business_type);
+        }
+        addMsg(formatAgentAnswer((res && res.answer) || "The agent returned an empty answer. Please try again."), "bot");
+      })
+      .catch(function(err){
+        typing.remove();
+        if(err.status === 401){ logout("Your session has expired. Please log in again."); return; }
+        addMsg("I could not reach the DukaanOS agent. " +
+          (err.offline
+            ? "Start the backend with <b>uvicorn main:app --reload</b>, then ask me again."
+            : esc(err.message)), "bot");
+      })
+      .then(function(){ agentBusy = false; });
   }
   $("chatForm").addEventListener("submit", function(e){
     e.preventDefault();
